@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gascón Propiedades</title>
+<meta name="description" content="Inmobiliaria de barrio en Almagro, CABA. Alquileres, ventas y tasaciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a trusted neighbourhood agency, direct and practical
+   IDEA the yellow "Alquila / Vende" sign on the balcony and the floor plan on the listing sheet
+   PICTURE the featured flat's floor plan drawn large, with the yellow sign hanging over it
+   COLOUR white ground, sign yellow, ink black, blueprint blue for plan lines
+   TYPE Barlow Condensed 800 (sign lettering) + Barlow
+   LAYOUT title across the top on yellow, plan and its facts beneath; phone: title, plan, filters */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#111214,#f1f1ee);--mute:light-dark(#575a61,#a7a9ae);--yel:#ffd400;--blue:light-dark(#1f45e0,#7d97ff);--panel:light-dark(#f5f5f2,#1a1b1e);--line:light-dark(#e2e2dd,#2c2d31);--wall:light-dark(#111214,#e6e6e2)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3,.big{font-family:"Barlow Condensed",sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,62px)}
+h2{font-size:clamp(32px,4vw,46px)}
+h3{font-size:22px;font-weight:700}
+p{margin:0}
+.lead{font-size:17px;max-width:62ch;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:4px;font:700 16px Barlow,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.pri{background:#111214;color:var(--yel)}
+.pri:hover{background:#2a2b2f}
+.sec{border-color:var(--ink);color:var(--ink);background:transparent}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--yel);color:#111214;border-bottom:2px solid #111214}
+nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-height:64px}
+.logo{font:800 26px "Barlow Condensed",sans-serif;text-decoration:none;color:#111214;letter-spacing:.01em}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{color:#111214;text-decoration:none;padding:10px 12px;border-radius:4px;font-weight:600}
+.links a:hover{background:#0000000f}
+.hero{background:var(--yel);color:#111214}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero .lead{color:#3a3b3f;margin-top:14px}
+.hero .sec{border-color:#111214;color:#111214}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.ctas .btn{flex:1 1 160px}
+.feat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:stretch;padding-top:0}
+.plan{background:var(--bg);border:2px solid #111214;border-radius:6px;position:relative;min-height:360px}
+.plan>svg{position:absolute;inset:0;width:100%;height:100%}
+.sign{position:absolute;top:-2px;right:24px;background:var(--yel);color:#111214;border:2px solid #111214;border-top:0;padding:6px 16px 10px;font:800 26px/1 "Barlow Condensed",sans-serif;transform-origin:top center;animation:sway 3.5s ease-in-out infinite}
+.sign small{display:block;font:600 14px Barlow,sans-serif}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.sign{animation:none}}
+.fcard{background:#111214;color:#f1f1ee;border-radius:6px;padding:24px;display:grid;gap:14px;align-content:start}
+.fcard .big{font-size:clamp(36px,4vw,48px);color:var(--yel);white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.facts div{border-top:1px solid #3a3b3f;padding-top:8px}
+.facts b{display:block;font:700 22px "Barlow Condensed",sans-serif}
+.facts span{font-size:14px;color:#a7a9ae}
+.fcard p{color:#c9cacd}
+.fcard .btn.pri{background:var(--yel);color:#111214}
+.filters{display:flex;gap:12px 16px;flex-wrap:wrap;align-items:end;padding:16px;border-radius:6px;background:var(--panel);margin:22px 0}
+.fl{display:grid;gap:6px}
+.fl.grow{flex:1 1 220px}
+.lbl{font-weight:600;font-size:15px}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.seg button{min-height:44px;min-width:48px;padding:0 14px;border:0;background:var(--bg);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select,input{font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid light-dark(#b8b8b2,#46474c);border-radius:4px;min-height:44px;padding:0 10px;width:100%}
+input[type=range]{padding:0;accent-color:var(--ink);border:0;min-height:44px}
+.rv{font-weight:700;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:6px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.mini{aspect-ratio:16/10;background:var(--panel);border-bottom:1px solid var(--line);position:relative}
+.mini svg{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)}
+.mini .tag{position:absolute;left:10px;top:10px;background:var(--yel);color:#111214;font:700 13px Barlow,sans-serif;padding:2px 8px;border-radius:3px}
+.cb{padding:16px;display:grid;gap:6px;align-content:start}
+.cb .pr{font:800 28px "Barlow Condensed",sans-serif;white-space:nowrap}
+.cb .ex{color:var(--mute);font-size:14px}
+.cb .meta{display:flex;gap:4px 14px;flex-wrap:wrap;color:var(--mute);font-size:15px}
+.cb .meta span{white-space:nowrap}
+.cb .btn{margin-top:8px}
+.empty{grid-column:1/-1;padding:28px;border:1.5px dashed var(--line);border-radius:6px;color:var(--mute);text-align:center}
+.count{color:var(--mute);font-weight:600}
+.tas{background:#111214;color:#f1f1ee}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tas .lead{color:#b3b5ba;margin-top:10px}
+.tform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.tform select,.tform input{background:#1c1d21;color:#f1f1ee;border-color:#46474c}
+.tres{grid-column:1/-1;background:var(--yel);color:#111214;border-radius:6px;padding:18px}
+.tres .big{font-size:clamp(30px,4vw,42px);white-space:nowrap}
+.tres p{font-size:14px;margin-top:6px}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.info p{color:var(--mute)}
+.info strong{color:var(--ink);white-space:nowrap}
+.info h3{margin-bottom:8px}
+footer{background:var(--yel);color:#111214;font-size:14px;border-top:2px solid #111214}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.hero .top,.feat,.tgrid{grid-template-columns:minmax(0,1fr)}.links{display:none}nav .btn{margin-left:auto}.plan{min-height:300px}}
+@media(max-width:600px){.grid,.info,.tform{grid-template-columns:minmax(0,1fr)}.sign{font-size:20px;right:12px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap band" style="padding-block:6px">
+  <a class="logo" href="#inicio">GASCÓN PROPIEDADES</a>
+  <div class="links"><a href="#propiedades">Propiedades</a><a href="#tasacion">Tasaciones</a><a href="#contacto">Contacto</a></div>
+  <a class="btn pri" href="#propiedades">Ver propiedades</a>
+</div></nav>
+
+<header class="hero" id="inicio">
+  <div class="band wrap top">
+    <div>
+      <h1>Alquilá o vendé en Almagro con una inmobiliaria que conoce cada cuadra.</h1>
+      <p class="lead">Treinta años en el barrio. Contratos claros, visitas el mismo día y tasaciones sin cargo para propietarios.</p>
+    </div>
+    <div class="ctas"><a class="btn pri" href="#propiedades">Buscar propiedad</a><a class="btn sec" href="#tasacion">Tasar la mía</a></div>
+  </div>
+  <div class="band wrap feat">
+    <div class="plan" aria-label="Plano del departamento destacado">
+      <svg id="fplan" role="img"></svg>
+      <div class="sign">ALQUILA<small>Destacado de la semana</small></div>
+    </div>
+    <div class="fcard">
+      <span>Gascón al 700 · Almagro</span>
+      <div class="big" id="fprice">$ 780.000</div>
+      <div class="facts"><div><b>3</b><span>ambientes</span></div><div><b>68 m²</b><span>cubiertos</span></div><div><b>4°</b><span>al frente</span></div></div>
+      <p>Balcón corrido, cocina separada y lavadero. A dos cuadras del subte B. Apto profesional.</p>
+      <a class="btn pri" id="fwa" href="#" target="_blank" rel="noopener">Coordinar visita</a>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="propiedades">
+  <div class="wrap">
+    <h2>Propiedades disponibles</h2>
+    <div class="filters" role="group" aria-label="Filtros">
+      <div class="fl"><span class="lbl" id="ol">Operación</span><div class="seg" id="op" role="group" aria-labelledby="ol"><button type="button" aria-pressed="true" data-v="Alquiler">Alquiler</button><button type="button" aria-pressed="false" data-v="Venta">Venta</button></div></div>
+      <div class="fl"><span class="lbl" id="al">Ambientes</span><div class="seg" id="amb" role="group" aria-labelledby="al"><button type="button" aria-pressed="true" data-v="0">Todos</button><button type="button" aria-pressed="false" data-v="1">1</button><button type="button" aria-pressed="false" data-v="2">2</button><button type="button" aria-pressed="false" data-v="3">3</button><button type="button" aria-pressed="false" data-v="4">4+</button></div></div>
+      <div class="fl grow"><label class="lbl" for="bar">Barrio</label><select id="bar"></select></div>
+      <div class="fl grow"><label class="lbl" for="max">Precio máximo: <span class="rv" id="maxv"></span></label><input type="range" id="max"></div>
+      <div class="fl grow"><label class="lbl" for="ord">Ordenar</label><select id="ord"><option value="p">Menor precio</option><option value="m">Más metros</option><option value="n">Más nuevas</option></select></div>
+    </div>
+    <p class="count" id="count" role="status"></p>
+    <div class="grid" id="grid" style="margin-top:12px"></div>
+    <p class="note">Propiedades, precios y expensas de ejemplo para esta maqueta.</p>
+  </div>
+</section>
+
+<section class="band tas" id="tasacion">
+  <div class="wrap tgrid">
+    <div>
+      <h2>¿Cuánto vale tu departamento?</h2>
+      <p class="lead">Una primera estimación al instante con los valores de cierre del barrio. Después te visitamos y la tasación final va por escrito, sin cargo.</p>
+    </div>
+    <form class="tform" id="tform" novalidate>
+      <div class="fl"><label class="lbl" for="tb">Barrio</label><select id="tb"></select></div>
+      <div class="fl"><label class="lbl" for="tm">Metros cubiertos</label><input id="tm" type="number" inputmode="numeric" min="20" max="400" value="55"></div>
+      <div class="fl"><label class="lbl" for="ta">Antigüedad</label><select id="ta"><option value="1.1">Menos de 10 años</option><option value="1" selected>10 a 40 años</option><option value=".88">Más de 40 años</option></select></div>
+      <div class="fl"><label class="lbl" for="tc">Estado</label><select id="tc"><option value="1.08">Reciclado</option><option value="1" selected>Bueno</option><option value=".9">A refaccionar</option></select></div>
+      <div class="tres" aria-live="polite"><span>Valor estimado de venta</span><div class="big" id="tval"></div><p id="tm2"></p><a class="btn pri" id="twa" href="#" target="_blank" rel="noopener" style="margin-top:12px">Pedir tasación por escrito</a></div>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="contacto">
+  <div class="wrap info">
+    <div><h3>Oficina</h3><p><strong>Gascón 742</strong>, Almagro, CABA.<br>Lunes a viernes de 10 a 18 h, sábados de 10 a 13 h.</p></div>
+    <div><h3>Contacto</h3><p>WhatsApp: <strong>11 5555-0119</strong><br>Email: <strong>info@gasconprop.com.ar</strong></p></div>
+    <div><h3>Matrícula</h3><p>Corredor inmobiliario matriculado en CUCICBA. Matrícula de ejemplo n.º 0000.</p></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">
+  <span>Gascón Propiedades · Almagro, CABA</span>
+  <span>Página de ejemplo: la inmobiliaria, sus datos y sus propiedades son ficticios.</span>
+</div></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const P = [
+    {op:'Alquiler', b:'Almagro', c:'Gascón al 700', a:3, m:68, p:780000, e:95000, n:9},
+    {op:'Alquiler', b:'Almagro', c:'Bulnes al 400', a:2, m:42, p:540000, e:62000, n:8},
+    {op:'Alquiler', b:'Boedo', c:'Av. Boedo al 900', a:1, m:31, p:410000, e:45000, n:7},
+    {op:'Alquiler', b:'Caballito', c:'Rivadavia al 5100', a:2, m:48, p:590000, e:70000, n:6},
+    {op:'Alquiler', b:'Villa Crespo', c:'Serrano al 300', a:4, m:96, p:1150000, e:140000, n:5},
+    {op:'Alquiler', b:'Almagro', c:'Medrano al 1100', a:1, m:28, p:380000, e:38000, n:4},
+    {op:'Venta', b:'Almagro', c:'Lavalle al 3800', a:2, m:45, p:98000, e:58000, n:9, usd:true},
+    {op:'Venta', b:'Caballito', c:'Acoyte al 200', a:3, m:72, p:149000, e:88000, n:8, usd:true},
+    {op:'Venta', b:'Boedo', c:'Castro Barros al 800', a:4, m:110, p:189000, e:0, n:7, usd:true},
+    {op:'Venta', b:'Villa Crespo', c:'Thames al 600', a:1, m:33, p:72000, e:41000, n:6, usd:true},
+    {op:'Venta', b:'Almagro', c:'Yatay al 300', a:3, m:81, p:162000, e:79000, n:5, usd:true}
+  ];
+  const BX = {Almagro:2150, Boedo:1850, Caballito:2300, 'Villa Crespo':2400, Palermo:3100};
+  const st = {op:'Alquiler', a:0, b:'Todos', max:null, ord:'p'};
+  const fmt = (n, usd) => (usd ? 'USD ' : '$ ') + n.toLocaleString('es-AR');
+
+  // floor plan generator
+  const plan = (a, W, H, big, seed) => {
+    const pad = big ? 24 : 2, x0 = pad, y0 = pad, w = W - pad * 2, h = H - pad * 2;
+    const wall = big ? 6 : 3, sw = `stroke="var(--wall)" stroke-width="${wall}" fill="none"`;
+    const thin = `stroke="var(--blue)" stroke-width="${big ? 1.5 : 1}" fill="none"`;
+    const rooms = [];
+    const lw = a === 1 ? w * .72 : w * .55;
+    rooms.push({x:x0, y:y0, w:lw, h:h * .68, n:a === 1 ? 'Ambiente' : 'Living comedor'});
+    rooms.push({x:x0, y:y0 + h * .68, w:lw * .55, h:h * .32, n:'Cocina'});
+    rooms.push({x:x0 + lw * .55, y:y0 + h * .68, w:lw * .45, h:h * .32, n:'Baño'});
+    const beds = Math.max(0, a - 1);
+    if (beds) for (let i = 0; i < beds; i++) rooms.push({x:x0 + lw, y:y0 + h * i / beds, w:w - lw, h:h / beds, n:'Dormitorio'});
+    else rooms.push({x:x0 + lw, y:y0, w:w - lw, h, n:'Balcón', bal:true});
+    let s = '';
+    for (const r of rooms) {
+      s += r.bal ? `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" ${thin} stroke-dasharray="6 5"/>` : `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" ${sw}/>`;
+      if (r.n === 'Baño') s += `<ellipse cx="${r.x + r.w * .5}" cy="${r.y + r.h * .62}" rx="${Math.min(r.w, r.h) * .14}" ry="${Math.min(r.w, r.h) * .19}" ${thin}/>`;
+      if (r.n === 'Cocina') s += `<rect x="${r.x + 6}" y="${r.y + r.h - Math.min(22, r.h * .3)}" width="${r.w - 12}" height="${Math.min(16, r.h * .2)}" ${thin}/>`;
+      if (r.n === 'Dormitorio') { const bw = Math.min(r.w * .5, 120), bh = Math.min(r.h * .55, 90); s += `<rect x="${r.x + r.w - bw - 10}" y="${r.y + (r.h - bh) / 2}" width="${bw}" height="${bh}" rx="4" ${thin}/><rect x="${r.x + r.w - 26}" y="${r.y + (r.h - bh) / 2 + 6}" width="12" height="${bh - 12}" rx="3" ${thin}/>`; }
+      if (r.n.startsWith('Living') || r.n === 'Ambiente') { const tw = Math.min(r.w * .3, 110); s += `<rect x="${r.x + r.w * .15}" y="${r.y + r.h * .35}" width="${tw}" height="${tw * .55}" rx="3" ${thin}/><circle cx="${r.x + r.w * .15 + tw / 2}" cy="${r.y + r.h * .35 + tw * .275}" r="${tw * .12}" ${thin}/>`; }
+      if (big && r.w > 90 && r.h > 50) s += `<text x="${r.x + 12}" y="${r.y + 26}" style="font:600 14px Barlow,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px">${r.n}</text>`;
+    }
+    // doors as arcs
+    for (const r of rooms.slice(1)) if (!r.bal) { const d = Math.min(26, r.w * .25, r.h * .3); s += `<path d="M${r.x + 10} ${r.y} a${d} ${d} 0 0 0 ${d} ${d}" ${thin}/>`; }
+    // window on top
+    s += `<path d="M${x0 + lw * .3} ${y0} h${lw * .35}" stroke="var(--bg)" stroke-width="${wall + 1}"/><path d="M${x0 + lw * .3} ${y0} h${lw * .35}" ${thin}/>`;
+    if (big) s += `<text x="${x0 + w}" y="${y0 + h + 18}" text-anchor="end" style="font:500 13px Barlow,sans-serif;fill:var(--mute)">Plano orientativo, sin escala</text>`;
+    return s;
+  };
+  const fsvg = $('fplan');
+  const drawF = () => { const W = fsvg.clientWidth, H = fsvg.clientHeight; fsvg.setAttribute('viewBox', `0 0 ${W} ${H}`); fsvg.innerHTML = plan(3, W, H - 18, true, 1); };
+  const ro = new ResizeObserver(drawF); ro.observe(fsvg);
+
+  const wa = txt => 'https://wa.me/5491155550119?text=' + encodeURIComponent(txt);
+  $('fwa').href = wa('Hola, quiero coordinar una visita al 3 ambientes de Gascón al 700 (alquiler).');
+
+  // filters
+  const barrios = ['Todos', ...new Set(P.map(p => p.b))];
+  $('bar').innerHTML = barrios.map(b => `<option>${b}</option>`).join('');
+  const setRange = () => {
+    const pr = P.filter(p => p.op === st.op).map(p => p.p);
+    const r = $('max'); r.min = Math.min(...pr); r.max = Math.max(...pr); r.step = st.op === 'Venta' ? 1000 : 10000; r.value = r.max; st.max = +r.max;
+  };
+  const segs = (id, key, cast) => $(id).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    st[key] = cast(b.dataset.v);
+    for (const c of $(id).children) c.setAttribute('aria-pressed', c === b);
+    if (key === 'op') setRange();
+    draw();
+  });
+  segs('op', 'op', String); segs('amb', 'a', Number);
+  $('bar').addEventListener('change', e => { st.b = e.target.value; draw(); });
+  $('max').addEventListener('input', e => { st.max = +e.target.value; draw(); });
+  $('ord').addEventListener('change', e => { st.ord = e.target.value; draw(); });
+
+  const draw = () => {
+    const usd = st.op === 'Venta';
+    $('maxv').textContent = fmt(st.max, usd);
+    let L = P.filter(p => p.op === st.op && (st.b === 'Todos' || p.b === st.b) && p.p <= st.max && (!st.a || (st.a === 4 ? p.a >= 4 : p.a === st.a)));
+    L.sort((x, y) => st.ord === 'p' ? x.p - y.p : st.ord === 'm' ? y.m - x.m : y.n - x.n);
+    $('count').textContent = L.length + (L.length === 1 ? ' propiedad' : ' propiedades') + ' en ' + st.op.toLowerCase();
+    $('grid').innerHTML = L.length ? L.map(p => `<article class="card"><div class="mini"><svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid meet">${plan(p.a, 300, 180, false)}</svg><span class="tag">${p.op}</span></div><div class="cb"><span class="pr">${fmt(p.p, p.usd)}</span><span class="ex">${p.e ? (usd ? 'Expensas $ ' : '+ expensas $ ') + p.e.toLocaleString('es-AR') : 'Sin expensas (PH)'}</span><h3>${p.c}</h3><span class="meta"><span>${p.b}</span><span>${p.a} amb.</span><span>${p.m} m²</span></span><a class="btn sec" href="${wa('Hola, me interesa ' + p.c + ' (' + p.b + ', ' + p.a + ' amb., ' + fmt(p.p, p.usd) + '). ¿Se puede visitar?')}" target="_blank" rel="noopener">Consultar</a></div></article>`).join('') : '<div class="empty">No hay propiedades con esos filtros. Probá subir el precio máximo o elegir otro barrio.</div>';
+  };
+  setRange(); draw();
+
+  // tasación
+  $('tb').innerHTML = Object.keys(BX).map(b => `<option>${b}</option>`).join('');
+  const tas = () => {
+    const m = Math.max(0, Math.min(400, +$('tm').value || 0)), base = BX[$('tb').value] * +$('ta').value * +$('tc').value;
+    const lo = Math.round(m * base * .95 / 1000) * 1000, hi = Math.round(m * base * 1.05 / 1000) * 1000;
+    $('tval').textContent = m ? 'USD ' + lo.toLocaleString('es-AR') + ' – ' + hi.toLocaleString('es-AR') : 'Ingresá los metros';
+    $('tm2').textContent = 'Base: USD ' + Math.round(base).toLocaleString('es-AR') + ' por m² en ' + $('tb').value + '. Valores de ejemplo, no son de mercado.';
+    $('twa').href = wa(`Hola, quiero tasar mi departamento: ${$('tb').value}, ${m} m², ${$('ta').selectedOptions[0].text.toLowerCase()}, estado ${$('tc').selectedOptions[0].text.toLowerCase()}.`);
+  };
+  for (const id of ['tb', 'tm', 'ta', 'tc']) $(id).addEventListener('input', tas);
+  $('tform').addEventListener('submit', e => e.preventDefault());
+  tas();
+}
+</script>
+</body>
+</html>
